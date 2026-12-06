@@ -1,7 +1,7 @@
 # ==============================================================================
 # Helper Stage: Stylesheet Clone & Pruning
 # ==============================================================================
-FROM ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852 AS compiler-stylesheet
+FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b AS compiler-stylesheet
 RUN apt-get update && apt-get install -y --no-install-recommends git-core ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /root
 RUN git clone --branch v6.1.0 https://github.com/openstreetmap-carto/openstreetmap-carto.git --depth 1
@@ -12,7 +12,7 @@ RUN sed -i 's/^--\s*GRANT SELECT ON carto_pois TO <render user>;/GRANT SELECT ON
 # ==============================================================================
 # Main Target: Renderer
 # ==============================================================================
-FROM ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
 
 LABEL org.opencontainers.image.title="openstreetmap-tile-server-renderd" \
     org.opencontainers.image.description="Mapnik + renderd tile rendering daemon microservice for OpenStreetMap PNG tile server." \
