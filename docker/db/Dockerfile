@@ -1,4 +1,4 @@
-FROM postgis/postgis:18-3.6@sha256:4a43e3c3e5d55b9208240fc71db543b79c638766280c625a425bd0a2390989c4
+FROM postgis/postgis:18-3.7@sha256:5444531ee802df86c55f9c9b36f95b1c56b99768278c48105e9e927fe8359a7a
 
 LABEL org.opencontainers.image.title="openstreetmap-tile-server-db" \
     org.opencontainers.image.description="PostgreSQL 18 + PostGIS 3.6 database microservice for OpenStreetMap PNG tile server." \
